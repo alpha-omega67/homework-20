@@ -9,6 +9,12 @@ const completedOrders = orders.filter((el) => {
   return el.status === "completed";
 });
 
+const allTotalPrice = completedOrders.reduce((acc, price) => {
+  return price.totalPrice + acc;
+}, 0);
+
+console.log(allTotalPrice);
+
 console.log(completedOrders);
 
 const largestTotal = completedOrders.reduce((acc, price) => {
@@ -48,3 +54,6 @@ const ordersWithExpensiveProducts = ordersWithProducts.filter((el) => {
 });
 
 console.log(ordersWithExpensiveProducts);
+
+
+
