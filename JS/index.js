@@ -11,6 +11,16 @@ const completedOrders = orders.filter((el) => {
 
 console.log(completedOrders);
 
+const largestTotal = completedOrders.reduce((acc, price) => {
+  if (price.totalPrice > acc.totalPrice) {
+    return price;
+  }
+
+  return acc;
+});
+
+console.log(largestTotal);
+
 const ordersWithProducts = [
   {
     id: 1,
